@@ -1,0 +1,18 @@
+{
+  "hooks": [
+    {
+      "name": "risk_guard",
+      "trigger": "before_recommendation",
+      "command": "python hooks/risk_guard.py",
+      "blocking": true,
+      "false_positive_handling": "Mark as needs_review and require human approval for release."
+    },
+    {
+      "name": "originality_guard",
+      "trigger": "after_candidate_generation",
+      "command": "python hooks/originality_guard.py",
+      "blocking": true,
+      "false_positive_handling": "Allow manual override only when the reference is a common phrase or factual wording."
+    }
+  ]
+}

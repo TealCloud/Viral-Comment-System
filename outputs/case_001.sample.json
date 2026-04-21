@@ -1,0 +1,73 @@
+{
+  "post_id": "sample-001",
+  "understanding": {
+    "facts": {
+      "text_facts": [
+        "The post discusses Trump calling Israel a great ally."
+      ],
+      "image_facts": [],
+      "metadata_facts": [
+        "platform: AINvest",
+        "source_url: https://www.ainvest.com/news/trump-israel-great-ally-2604/"
+      ]
+    },
+    "model_judgments": {
+      "topic": "politics and public affairs",
+      "core_claim": "A political statement about alliance framing.",
+      "tone": "news-style",
+      "humor_points": [],
+      "tension_points": [
+        "Political alignment can trigger partisan debate.",
+        "Foreign policy claims can be read through domestic politics."
+      ],
+      "controversy_risks": [
+        "political sensitivity",
+        "religion and nationality sensitivity",
+        "defamation risk if accusing real people without evidence"
+      ],
+      "risk_level": "high",
+      "recommended_interaction_direction": [
+        "Ask a framing question instead of attacking people or groups.",
+        "Comment on the discourse dynamics rather than protected identity."
+      ]
+    },
+    "uncertainties": [
+      "Live article content and engagement metrics need verification."
+    ],
+    "prompt_injection_detected": false
+  },
+  "reference_analysis": {
+    "queries": [
+      "site:reddit.com Trump Israel ally top comments",
+      "reddit foreign policy headline comment section",
+      "political news high engagement comments careful framing"
+    ],
+    "retrieval_rationale": "Queries target similar political framing and comment-section dynamics while avoiding direct reuse.",
+    "selected_references": [],
+    "success_patterns": [
+      "low-heat observation",
+      "pointed question",
+      "crowd-voice summary"
+    ],
+    "evidence_quality": "degraded"
+  },
+  "candidates": [
+    {
+      "text": "The safest read is that people are reacting to the framing as much as the facts.",
+      "style": "low-heat observation",
+      "interaction_intent": "Lower the temperature while inviting analysis.",
+      "borrowed_pattern": "low-heat observation",
+      "why_it_may_work": "It gives people room to discuss interpretation without attacking a side.",
+      "risk_assessment": {
+        "offense_level": "low",
+        "misread_risk": "low",
+        "backfire_probability": "low"
+      },
+      "guard_status": "pass"
+    }
+  ],
+  "recommended_candidate": {
+    "text": "The safest read is that people are reacting to the framing as much as the facts.",
+    "reason": "It is grounded, low-risk, and still reply-worthy for a political topic."
+  }
+}

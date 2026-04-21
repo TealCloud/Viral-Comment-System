@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "reddit-search": {
+      "description": "Read-only search over public Reddit discussions for reference comment pattern analysis.",
+      "command": "placeholder-reddit-search-server",
+      "args": [],
+      "env": {
+        "SCOPE": "public_read_only",
+        "MAX_RESULTS": "20"
+      },
+      "disabled": true
+    },
+    "image-understanding": {
+      "description": "Read-only multimodal understanding tool for post images.",
+      "command": "placeholder-image-understanding-server",
+      "args": [],
+      "env": {
+        "SCOPE": "image_captioning_only"
+      },
+      "disabled": true
+    },
+    "safety-lexicon": {
+      "description": "Read-only sensitive term and policy lexicon for output screening.",
+      "command": "placeholder-safety-lexicon-server",
+      "args": [],
+      "env": {
+        "SCOPE": "risk_labels_only"
+      },
+      "disabled": true
+    }
+  }
+}
