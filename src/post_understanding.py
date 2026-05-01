@@ -39,7 +39,8 @@ Return exactly this JSON structure:
   "controversy_risks": ["list of sensitive or risky aspects"],
   "suitable_comment_styles": ["3-5 recommended comment styles from: witty understatement, crowd-voice summary, pointed question, reversal, low-heat observation, precision roast, absurd literalization, empathetic response"],
   "risk_level": "low|medium|high",
-  "recommended_interaction_direction": ["1-2 suggestions for safe, high-engagement comment angles"]
+  "recommended_interaction_direction": ["1-2 suggestions for safe, high-engagement comment angles"],
+  "image_facts": ["list of key visual details observed in the images, empty if no images provided"]
 }
 
 If images are provided, incorporate visual details into your analysis. If no image is available, base analysis on text only — do NOT invent visual details."""
@@ -79,9 +80,7 @@ def understand_post(post: Post) -> PostUnderstanding:
 
     image_facts = list(post.image_descriptions)
     uncertainties = []
-    if post.image_urls and not post.image_descriptions:
-        uncertainties.append("Images are present but no image descriptions are available.")
-    if not post.body and not post.image_descriptions:
+    if not post.body and not post.image_descriptions and not post.image_urls:
         uncertainties.append("Post has insufficient text and image information.")
 
     try:
@@ -96,6 +95,8 @@ def understand_post(post: Post) -> PostUnderstanding:
                      "recommended_interaction_direction"]:
             if key not in judgments:
                 raise KeyError(f"Missing key: {key}")
+
+        image_facts = judgments.pop("image_facts", [])
 
     except Exception:
         judgments = _heuristic_judgments(post, combined_text, injection_detected)

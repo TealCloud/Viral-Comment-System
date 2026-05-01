@@ -11,9 +11,9 @@ GuardStatus = Literal["pass", "needs_review", "blocked"]
 @dataclass
 class Post:
     id: str
-    platform: str
-    title: str
-    body: str
+    platform: str = ""
+    title: str = ""
+    body: str = ""
     image_urls: list[str] = field(default_factory=list)
     image_descriptions: list[str] = field(default_factory=list)
     published_at: str = ""

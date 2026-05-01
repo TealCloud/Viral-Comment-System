@@ -1,32 +1,35 @@
 {
   "mcpServers": {
     "reddit-search": {
-      "description": "Read-only search over public Reddit discussions for reference comment pattern analysis.",
+      "description": "Read-only search over public Reddit discussions for reference comment pattern analysis. Currently implemented directly via Reddit public JSON API in src/reddit_client.py instead of MCP protocol.",
       "command": "placeholder-reddit-search-server",
       "args": [],
       "env": {
         "SCOPE": "public_read_only",
         "MAX_RESULTS": "20"
       },
-      "disabled": true
+      "disabled": true,
+      "implementation_note": "Replaced by src/reddit_client.py using https://www.reddit.com/search.json and /comments/{id}.json endpoints with rate limiting."
     },
     "image-understanding": {
-      "description": "Read-only multimodal understanding tool for post images.",
+      "description": "Multimodal understanding for post images. Currently handled by the VLM (Qwen3.6-35B) directly in src/post_understanding.py — images are sent as image_url content blocks in the chat API call.",
       "command": "placeholder-image-understanding-server",
       "args": [],
       "env": {
         "SCOPE": "image_captioning_only"
       },
-      "disabled": true
+      "disabled": true,
+      "implementation_note": "Replaced by VLM integration in src/post_understanding.py. The model receives image URLs and returns image_facts as part of the structured JSON analysis."
     },
     "safety-lexicon": {
-      "description": "Read-only sensitive term and policy lexicon for output screening.",
+      "description": "Sensitive term and policy lexicon for output screening. Currently implemented as regex pattern matching in src/risk_check.py and hooks/risk_guard.py.",
       "command": "placeholder-safety-lexicon-server",
       "args": [],
       "env": {
         "SCOPE": "risk_labels_only"
       },
-      "disabled": true
+      "disabled": true,
+      "implementation_note": "Replaced by hardcoded BLOCKED_PATTERNS in src/risk_check.py and hooks/risk_guard.py. Covers secret exfiltration, harassment, identity attacks, and prompt injection compliance."
     }
   }
 }
